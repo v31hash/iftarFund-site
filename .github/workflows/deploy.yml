@@ -1,0 +1,44 @@
+# --------------------------------------------------
+# DEPLOY-TO-CPANEL
+# --------------------------------------------------
+# Uploads the site to cPanel over FTPS on every push to main.
+#
+# Add these in GitHub: Settings -> Secrets and variables -> Actions
+#   FTP_SERVER      the same server as pattyPay, if it is the same cPanel
+#   FTP_USERNAME    an FTP account limited to the iftarfund.ca folder
+#   FTP_PASSWORD
+#   FTP_SERVER_DIR  the site folder seen from that FTP account, ending in /
+#                   (just / when the account opens in the site folder)
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store
+            **/node_modules/**
+            .env
+            .env.*
+            *.md
