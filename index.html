@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo Masjid | IftarFund</title>
+    <meta name="description" content="Fund iftar meals for a night at Demo Masjid.">
+    <meta name="theme-color" content="#5DAE85">
+    <link rel="icon" href="assets/images/if-favicon/favicon-32x32.png">
+    <link rel="icon" href="assets/images/if-favicon/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/if-favicon/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+
+    <header class="site-header">
+      <h1 class="logo">
+        <img class="logo-image" src="assets/images/iftarfund-logo-color.svg" alt="IftarFund" width="196" height="200">
+      </h1>
+    </header>
+
+    <main class="page">
+
+      <!-- DEMO-BANNER -->
+      <p class="demo-banner">Demo with sample data. Nothing is charged or saved.</p>
+
+      <p class="message" id="message" role="status" hidden></p>
+
+      <!-- MASJID-DETAILS -->
+      <section class="card" aria-labelledby="masjid-name">
+        <div class="card-head">
+          <h2 class="masjid-name" id="masjid-name">Demo Masjid</h2>
+          <span class="note">Toronto</span>
+        </div>
+        <p class="note">Your gift is made through Right Hand Meals (RHM), a not-for-profit. RHM arranges meals from local partner restaurants for this masjid. Any surplus supports community projects.</p>
+      </section>
+
+      <!-- SPONSOR-A-NIGHT -->
+      <h2 class="section-title">Sponsor a night</h2>
+
+      <!-- NIGHT-FEB-12 -->
+      <section class="card night" data-night="Fri, Feb 12" data-raised="6200" aria-labelledby="feb-12-title">
+        <div class="card-head">
+          <h3 class="night-title" id="feb-12-title">Fri, Feb 12</h3>
+          <span class="pill" hidden>Fully funded</span>
+        </div>
+        <progress class="bar" max="100000" value="6200" aria-label="Funding for Fri, Feb 12"></progress>
+        <p class="note"><span class="night-meals">6</span> of 100 meals funded · $10.00 per meal</p>
+        <form class="give" novalidate>
+          <div class="quick">
+            <button class="button" type="button" data-meals="1">
+              1 meal
+              <span class="button-price">$10</span>
+            </button>
+            <button class="button" type="button" data-meals="5">
+              5 meals
+              <span class="button-price">$50</span>
+            </button>
+            <button class="button" type="button" data-meals="10">
+              Table of 10
+              <span class="button-price">$100</span>
+            </button>
+          </div>
+          <div class="custom">
+            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25" aria-label="Custom amount in dollars for Fri, Feb 12">
+            <button class="button button-outline" type="submit" aria-label="Give custom amount for Fri, Feb 12">Give</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- NIGHT-FEB-13 -->
+      <section class="card night" data-night="Sat, Feb 13" data-raised="1800" aria-labelledby="feb-13-title">
+        <div class="card-head">
+          <h3 class="night-title" id="feb-13-title">Sat, Feb 13</h3>
+          <span class="pill" hidden>Fully funded</span>
+        </div>
+        <progress class="bar" max="100000" value="1800" aria-label="Funding for Sat, Feb 13"></progress>
+        <p class="note"><span class="night-meals">1</span> of 100 meals funded · $10.00 per meal</p>
+        <form class="give" novalidate>
+          <div class="quick">
+            <button class="button" type="button" data-meals="1">
+              1 meal
+              <span class="button-price">$10</span>
+            </button>
+            <button class="button" type="button" data-meals="5">
+              5 meals
+              <span class="button-price">$50</span>
+            </button>
+            <button class="button" type="button" data-meals="10">
+              Table of 10
+              <span class="button-price">$100</span>
+            </button>
+          </div>
+          <div class="custom">
+            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25" aria-label="Custom amount in dollars for Sat, Feb 13">
+            <button class="button button-outline" type="submit" aria-label="Give custom amount for Sat, Feb 13">Give</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- NIGHT-FEB-14 -->
+      <section class="card night" data-night="Sun, Feb 14" data-raised="0" aria-labelledby="feb-14-title">
+        <div class="card-head">
+          <h3 class="night-title" id="feb-14-title">Sun, Feb 14</h3>
+          <span class="pill" hidden>Fully funded</span>
+        </div>
+        <progress class="bar" max="100000" value="0" aria-label="Funding for Sun, Feb 14"></progress>
+        <p class="note"><span class="night-meals">0</span> of 100 meals funded · $10.00 per meal</p>
+        <form class="give" novalidate>
+          <div class="quick">
+            <button class="button" type="button" data-meals="1">
+              1 meal
+              <span class="button-price">$10</span>
+            </button>
+            <button class="button" type="button" data-meals="5">
+              5 meals
+              <span class="button-price">$50</span>
+            </button>
+            <button class="button" type="button" data-meals="10">
+              Table of 10
+              <span class="button-price">$100</span>
+            </button>
+          </div>
+          <div class="custom">
+            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25" aria-label="Custom amount in dollars for Sun, Feb 14">
+            <button class="button button-outline" type="submit" aria-label="Give custom amount for Sun, Feb 14">Give</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- CHECKOUT-NOTE -->
+      <p class="note">Guest checkout, no account needed.</p>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="assets/js/donor-page.js"></script>
+  </body>
+</html>
