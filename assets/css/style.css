@@ -275,3 +275,20 @@ input:focus-visible {
   color: var(--muted);
   opacity: 1;
 }
+
+/* --------------------------------------------------
+   SITE-FOOTER
+-------------------------------------------------- */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px 32px;
+}
+
+.footer-logo {
+  display: block;
+  width: 28px;
+  height: auto;
+}
