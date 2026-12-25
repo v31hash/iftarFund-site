@@ -26,6 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Mark the CSS and JS version
+        # The server lets browsers keep the CSS for 7 days. A new address on
+        # every deploy makes them load the current files.
+        run: sed -i -E "s#(assets/(css|js)/[^\"?]+\.(css|js))\"#\1?v=${GITHUB_SHA::8}\"#g" *.html
+
       - name: Upload over FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
