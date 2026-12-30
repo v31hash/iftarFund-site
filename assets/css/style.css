@@ -7,6 +7,7 @@
   --gold: #E7B94A;
   --accent: #2F7D58;
   --accent-text: #FFFFFF;
+  --accent-dark: #1D5A3E;
   --background: #F3F8F5;
   --card: #FFFFFF;
   --text: #1D6A48;
@@ -102,12 +103,26 @@ input:focus-visible {
   padding: 16px 16px 40px;
 }
 
-.section-title {
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin-top: 6px;
+}
+
+.section-title {
   font-family: var(--font-heading);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.nights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .note {
@@ -185,6 +200,118 @@ input:focus-visible {
 }
 
 /* --------------------------------------------------
+   VIEW-SWITCH
+-------------------------------------------------- */
+.view-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--line);
+}
+
+.view-button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--text);
+}
+
+/* --------------------------------------------------
+   CALENDAR
+-------------------------------------------------- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekday {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 66px;
+  padding: 6px 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.day-date {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day-hijri {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.day-check {
+  display: none;
+  width: 14px;
+  height: 14px;
+  margin-top: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.day-full .day-check {
+  display: block;
+}
+
+.day-full .day-bar {
+  display: none;
+}
+
+.day[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.day[aria-pressed="true"] .day-hijri {
+  color: var(--accent-text);
+}
+
+.day-past {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+
+.day-past .day-date {
+  font-weight: 400;
+}
+
+/* --------------------------------------------------
    PROGRESS-BAR
 -------------------------------------------------- */
 .bar {
@@ -208,6 +335,25 @@ input:focus-visible {
 
 .bar::-moz-progress-bar {
   background: var(--brand);
+}
+
+.day-bar {
+  height: 5px;
+  margin-top: auto;
+  border-radius: 3px;
+}
+
+.day[aria-pressed="true"] .day-bar,
+.day[aria-pressed="true"] .day-bar::-webkit-progress-bar {
+  background: var(--accent-dark);
+}
+
+.day[aria-pressed="true"] .day-bar::-webkit-progress-value {
+  background: var(--accent-text);
+}
+
+.day[aria-pressed="true"] .day-bar::-moz-progress-bar {
+  background: var(--accent-text);
 }
 
 /* --------------------------------------------------

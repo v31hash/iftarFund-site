@@ -39,75 +39,71 @@
       </section>
 
       <!-- SPONSOR-A-NIGHT -->
-      <h2 class="section-title">Sponsor a night</h2>
-
-      <!-- NIGHT-FEB-12 -->
-      <section class="card night" data-night="Fri, Feb 12" data-raised="6200" aria-labelledby="feb-12-title">
-        <div class="card-head">
-          <h3 class="night-title" id="feb-12-title">Fri, Feb 12</h3>
-          <span class="pill" hidden>Fully funded</span>
+      <div class="section-head">
+        <h2 class="section-title">Sponsor a night</h2>
+        <div class="view-switch" role="group" aria-label="Choose a view">
+          <button class="view-button" type="button" data-view="list" aria-pressed="false">List</button>
+          <button class="view-button" type="button" data-view="calendar" aria-pressed="true">Calendar</button>
         </div>
-        <progress class="bar" max="100000" value="6200" aria-label="Funding for Fri, Feb 12"></progress>
-        <p class="note"><span class="night-meals">6</span> of 100 meals funded · $10.00 per meal</p>
-        <form class="give" novalidate>
-          <div class="quick">
-            <button class="button" type="button" data-meals="1">
-              1 meal
-              <span class="button-price">$10</span>
-            </button>
-            <button class="button" type="button" data-meals="5">
-              5 meals
-              <span class="button-price">$50</span>
-            </button>
-            <button class="button" type="button" data-meals="10">
-              Table of 10
-              <span class="button-price">$100</span>
-            </button>
-          </div>
-          <div class="custom">
-            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25" aria-label="Custom amount in dollars for Fri, Feb 12">
-            <button class="button button-outline" type="submit" aria-label="Give custom amount for Fri, Feb 12">Give</button>
-          </div>
-        </form>
+      </div>
+
+      <!-- CALENDAR -->
+      <section class="card" id="calendar" aria-labelledby="calendar-title">
+        <div class="card-head">
+          <h3 class="night-title" id="calendar-title">Ramadan</h3>
+          <span class="note" id="calendar-dates"></span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <span class="weekday">Sun</span>
+          <span class="weekday">Mon</span>
+          <span class="weekday">Tue</span>
+          <span class="weekday">Wed</span>
+          <span class="weekday">Thu</span>
+          <span class="weekday">Fri</span>
+          <span class="weekday">Sat</span>
+        </div>
+        <p class="note">Tap a night to give. The small number is the day of Ramadan. The bar shows meals funded, and a check mark means fully funded. Dates may shift by a day with the moon sighting.</p>
       </section>
 
-      <!-- NIGHT-FEB-13 -->
-      <section class="card night" data-night="Sat, Feb 13" data-raised="1800" aria-labelledby="feb-13-title">
-        <div class="card-head">
-          <h3 class="night-title" id="feb-13-title">Sat, Feb 13</h3>
-          <span class="pill" hidden>Fully funded</span>
-        </div>
-        <progress class="bar" max="100000" value="1800" aria-label="Funding for Sat, Feb 13"></progress>
-        <p class="note"><span class="night-meals">1</span> of 100 meals funded · $10.00 per meal</p>
-        <form class="give" novalidate>
-          <div class="quick">
-            <button class="button" type="button" data-meals="1">
-              1 meal
-              <span class="button-price">$10</span>
-            </button>
-            <button class="button" type="button" data-meals="5">
-              5 meals
-              <span class="button-price">$50</span>
-            </button>
-            <button class="button" type="button" data-meals="10">
-              Table of 10
-              <span class="button-price">$100</span>
-            </button>
-          </div>
-          <div class="custom">
-            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25" aria-label="Custom amount in dollars for Sat, Feb 13">
-            <button class="button button-outline" type="submit" aria-label="Give custom amount for Sat, Feb 13">Give</button>
-          </div>
-        </form>
-      </section>
+      <!-- NIGHTS -->
+      <div class="nights" id="nights"></div>
 
-      <!-- NIGHT-FEB-14 -->
-      <section class="card night" data-night="Sun, Feb 14" data-raised="0" aria-labelledby="feb-14-title">
+      <!-- CHECKOUT-NOTE -->
+      <p class="note">Guest checkout, no account needed.</p>
+    </main>
+
+    <!-- SITE-FOOTER -->
+    <footer class="site-footer">
+      <picture>
+        <source srcset="assets/images/venture31-mark-white.svg" media="(prefers-color-scheme: dark)">
+        <img class="footer-logo" src="assets/images/venture31-mark.svg" alt="" width="28" height="21">
+      </picture>
+      <p class="note">Powered by Venture 31</p>
+    </footer>
+
+    <!-- DAY-TEMPLATE -->
+    <template id="day-template">
+      <button class="day" type="button" aria-pressed="false">
+        <span class="day-date"></span>
+        <span class="day-hijri"></span>
+        <progress class="bar day-bar" max="100000" value="0" aria-hidden="true"></progress>
+        <svg class="day-check" viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M2.5 7.5l3 3 6-7"></path>
+        </svg>
+      </button>
+    </template>
+
+    <!-- NIGHT-TEMPLATE -->
+    <template id="night-template">
+      <section class="card night">
         <div class="card-head">
-          <h3 class="night-title" id="feb-14-title">Sun, Feb 14</h3>
+          <div>
+            <h3 class="night-title"></h3>
+            <p class="note night-hijri"></p>
+          </div>
           <span class="pill" hidden>Fully funded</span>
         </div>
-        <progress class="bar" max="100000" value="0" aria-label="Funding for Sun, Feb 14"></progress>
+        <progress class="bar night-bar" max="100000" value="0"></progress>
         <p class="note"><span class="night-meals">0</span> of 100 meals funded · $10.00 per meal</p>
         <form class="give" novalidate>
           <div class="quick">
@@ -125,24 +121,12 @@
             </button>
           </div>
           <div class="custom">
-            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25" aria-label="Custom amount in dollars for Sun, Feb 14">
-            <button class="button button-outline" type="submit" aria-label="Give custom amount for Sun, Feb 14">Give</button>
+            <input class="custom-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Any amount, e.g. 25">
+            <button class="button button-outline" type="submit">Give</button>
           </div>
         </form>
       </section>
-
-      <!-- CHECKOUT-NOTE -->
-      <p class="note">Guest checkout, no account needed.</p>
-    </main>
-
-    <!-- SITE-FOOTER -->
-    <footer class="site-footer">
-      <picture>
-        <source srcset="assets/images/venture31-mark-white.svg" media="(prefers-color-scheme: dark)">
-        <img class="footer-logo" src="assets/images/venture31-mark.svg" alt="" width="28" height="21">
-      </picture>
-      <p class="note">Powered by Venture 31</p>
-    </footer>
+    </template>
 
     <!-- SCRIPTS -->
     <script src="assets/js/donor-page.js"></script>
